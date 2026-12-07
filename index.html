@@ -25,8 +25,8 @@
   <link rel="icon" href="assets/logo-icon.png">
   <link rel="apple-touch-icon" href="assets/logo-icon.png">
   <link rel="preload" as="image" href="assets/projets/magny-1.webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=71">
-  <script src="js/anim.js?v=71" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=72">
+  <script src="js/anim.js?v=72" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,6 +39,14 @@
     "image": "https://cpconstructions.fr/assets/og.jpg",
     "telephone": "+33665676881",
     "email": "contact@cpconstructions.fr",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5 rue du Bas de Montsort",
+      "postalCode": "61000",
+      "addressLocality": "Alençon",
+      "addressRegion": "Normandie",
+      "addressCountry": "FR"
+    },
     "priceRange": "€€",
     "aggregateRating": {
       "@type": "AggregateRating",
@@ -142,7 +150,7 @@
     <a href="/" class="logo">
       <picture>
       <source srcset="assets/logo.webp" type="image/webp">
-      <img src="assets/logo.png" alt="CP Constructions">
+      <img src="assets/logo.png" alt="CP Constructions" width="767" height="505">
     </picture>
     </a>
     <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principal">
@@ -216,7 +224,7 @@
   <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));">
     <div class="projet">
       <div class="projet-image" data-photo="1"
-           data-differe="assets/projets/magny-1.webp">Maison neuve à Magny-le-Désert</div>
+           data-differe="assets/projets/magny-2.webp">Maison neuve à Magny-le-Désert</div>
       <div class="projet-content">
         <h3>Maison neuve à Magny-le-Désert</h3>
         <div class="projet-meta">
@@ -297,24 +305,24 @@
 <section class="container">
   <h2>Nos services</h2>
   <div class="grille-services">
-    <div class="card service-card">
+    <div class="card service-card carte-lien">
       <div class="service-photo" data-differe="assets/services/construction-neuve.webp" aria-hidden="true"></div>
       <div class="service-body">
-        <h3>Construction neuve</h3>
+        <h3><a href="services.html#construction-neuve">Construction neuve</a></h3>
         <p>De l'esquisse à la réception des travaux, conception et coordination complètes de votre maison individuelle.</p>
       </div>
     </div>
-    <div class="card service-card">
+    <div class="card service-card carte-lien">
       <div class="service-photo" data-differe="assets/services/renovation.webp" aria-hidden="true"></div>
       <div class="service-body">
-        <h3>Rénovation</h3>
+        <h3><a href="services.html#renovation">Rénovation</a></h3>
         <p>Conception et coordination de vos travaux : isolation, remise aux normes électriques, modernisation.</p>
       </div>
     </div>
-    <div class="card service-card">
+    <div class="card service-card carte-lien">
       <div class="service-photo" data-differe="assets/services/extension.webp" aria-hidden="true"></div>
       <div class="service-body">
-        <h3>Extension</h3>
+        <h3><a href="services.html#extension">Extension</a></h3>
         <p>Agrandissez votre maison en harmonisant les styles et les matériaux existants.</p>
       </div>
     </div>
@@ -509,7 +517,7 @@
   <p style="text-align: center; font-size: 16px; color: var(--gris); margin-bottom: 32px;">
     Dans l'Orne, la Sarthe et la Mayenne, et dans les communes alentour.
   </p>
-  <div class="grid">
+  <div class="grid grille-secteurs">
     <div class="card">
       <div class="secteur-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.8 7-11.5A7 7 0 0 0 5 9.5C5 14.2 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></div>
       <h3><a href="secteurs/alencon.html">Alençon</a></h3>
@@ -589,8 +597,9 @@
   <p>Maîtrise d'œuvre • Construction neuve • Rénovation • Extension</p>
   <p class="footer-rappel">Bureau de maîtrise d'œuvre indépendant, pas un constructeur de maison individuelle.</p>
   <p style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 20px;">
-    📞 <a href="tel:+33665676881">06 65 67 68 81</a> •
-    ✉️ <a href="mailto:contact@cpconstructions.fr">contact@cpconstructions.fr</a>
+    <span class="footer-contact-item">📞 <a href="tel:+33665676881">06 65 67 68 81</a></span>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <span class="footer-contact-item">✉️ <a href="mailto:contact@cpconstructions.fr">contact@cpconstructions.fr</a></span>
   </p>
   <p class="footer-liens">
     <a href="mentions-legales.html">Mentions légales</a> ·

@@ -743,6 +743,104 @@
     });
   }
 
+  /* --- 6quater. Visionneuse de photos ---
+     Un clic sur une photo de chantier l'ouvre en grand, avec sa légende ;
+     flèches, clavier ou glissement du doigt pour passer à la suivante.
+     Sans <dialog> (anciens navigateurs), les photos restent simplement
+     affichées dans la page, comme avant. */
+
+  var photosAgrandissables = Array.prototype.slice.call(
+    document.querySelectorAll('.photo-projet img'));
+
+  if (photosAgrandissables.length && typeof HTMLDialogElement === 'function') {
+    var visionneuse = document.createElement('dialog');
+    visionneuse.className = 'visionneuse';
+    visionneuse.setAttribute('aria-label', 'Photo agrandie');
+    visionneuse.innerHTML =
+      '<button type="button" class="visionneuse-fermer" aria-label="Fermer la photo">×</button>' +
+      '<button type="button" class="visionneuse-fleche" data-sens="-1" aria-label="Photo précédente">‹</button>' +
+      '<figure class="visionneuse-cadre"><img alt=""><figcaption aria-live="polite"></figcaption></figure>' +
+      '<button type="button" class="visionneuse-fleche" data-sens="1" aria-label="Photo suivante">›</button>';
+    document.body.appendChild(visionneuse);
+
+    var vImage = visionneuse.querySelector('img');
+    var vLegende = visionneuse.querySelector('figcaption');
+    var vFleches = visionneuse.querySelectorAll('.visionneuse-fleche');
+    var rangPhoto = 0;
+
+    var legendeDe = function (img) {
+      var l = img.parentElement.querySelector('figcaption');
+      return l ? l.textContent.replace(/\s+/g, ' ').trim() : '';
+    };
+
+    var montrerPhoto = function (i) {
+      var n = photosAgrandissables.length;
+      rangPhoto = (i + n) % n;
+      var source = photosAgrandissables[rangPhoto];
+      var texte = legendeDe(source);
+      vImage.src = source.currentSrc || source.src;
+      vImage.alt = source.alt;
+      vLegende.textContent = (texte ? texte + ' — ' : '') + (rangPhoto + 1) + ' / ' + n;
+    };
+
+    var fermerVisionneuse = function () { visionneuse.close(); };
+
+    photosAgrandissables.forEach(function (img, i) {
+      var bouton = document.createElement('button');
+      var texte = legendeDe(img);
+      bouton.type = 'button';
+      bouton.className = 'photo-agrandir';
+      bouton.setAttribute('aria-label', 'Agrandir la photo' + (texte ? ' : ' + texte : ''));
+      bouton.addEventListener('click', function () {
+        montrerPhoto(i);
+        visionneuse.showModal();
+        document.documentElement.style.overflow = 'hidden';
+      });
+      img.parentElement.appendChild(bouton);
+    });
+
+    if (photosAgrandissables.length < 2) {
+      Array.prototype.forEach.call(vFleches, function (f) { f.hidden = true; });
+    }
+
+    Array.prototype.forEach.call(vFleches, function (f) {
+      f.addEventListener('click', function () {
+        montrerPhoto(rangPhoto + Number(f.getAttribute('data-sens')));
+      });
+    });
+
+    visionneuse.querySelector('.visionneuse-fermer')
+      .addEventListener('click', fermerVisionneuse);
+
+    // Un clic à côté de la photo (sur le fond sombre) referme aussi.
+    visionneuse.addEventListener('click', function (e) {
+      if (e.target === visionneuse) fermerVisionneuse();
+    });
+
+    visionneuse.addEventListener('close', function () {
+      document.documentElement.style.overflow = '';
+      vImage.removeAttribute('src');
+    });
+
+    visionneuse.addEventListener('keydown', function (e) {
+      if (photosAgrandissables.length < 2) return;
+      if (e.key === 'ArrowLeft') montrerPhoto(rangPhoto - 1);
+      if (e.key === 'ArrowRight') montrerPhoto(rangPhoto + 1);
+    });
+
+    // Glissement horizontal du doigt : photo suivante ou précédente.
+    var departX = null;
+    visionneuse.addEventListener('touchstart', function (e) {
+      departX = e.touches.length === 1 ? e.touches[0].clientX : null;
+    }, { passive: true });
+    visionneuse.addEventListener('touchend', function (e) {
+      if (departX === null || photosAgrandissables.length < 2) return;
+      var ecart = e.changedTouches[0].clientX - departX;
+      departX = null;
+      if (Math.abs(ecart) > 48) montrerPhoto(rangPhoto + (ecart < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
   /* --- 7. Apparitions au défilement ---
      Sans IntersectionObserver, ou en mouvement réduit, on ne pose jamais
      la classe .reveal : les contenus restent simplement visibles. */
