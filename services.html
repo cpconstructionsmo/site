@@ -23,8 +23,8 @@
   <meta name="theme-color" content="#3A211A">
   <link rel="icon" href="assets/logo-icon.png">
   <link rel="apple-touch-icon" href="assets/logo-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=71">
-  <script src="js/anim.js?v=71" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=72">
+  <script src="js/anim.js?v=72" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,7 +55,7 @@
     <a href="/" class="logo">
       <picture>
       <source srcset="assets/logo.webp" type="image/webp">
-      <img src="assets/logo.png" alt="CP Constructions">
+      <img src="assets/logo.png" alt="CP Constructions" width="767" height="505">
     </picture>
     </a>
     <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principal">
@@ -99,7 +99,7 @@
 </p>
 
 <section class="mt-4">
-  <h2>1. Construction neuve</h2>
+  <h2 id="construction-neuve">1. Construction neuve</h2>
   <p>
     De l'esquisse à la réception des travaux, nous assurons la conception et la coordination de votre maison individuelle : plans, permis de construire, consultation des entreprises et direction de l'exécution des travaux.
   </p>
@@ -113,7 +113,7 @@
 </section>
 
 <section class="mt-4">
-  <h2>2. Rénovation complète</h2>
+  <h2 id="renovation">2. Rénovation complète</h2>
   <p>
     Une rénovation complète transforme votre maison : nous assurons la conception et la coordination de l'amélioration de l'isolation thermique et acoustique, de la modernisation de l'électricité et de la plomberie, et de la création d'espaces ouverts et lumineux.
   </p>
@@ -127,7 +127,7 @@
 </section>
 
 <section class="mt-4">
-  <h2>3. Extension de maison</h2>
+  <h2 id="extension">3. Extension de maison</h2>
   <p>
     Nous concevons votre extension en harmonie avec l'existant, pour créer des espaces fluides entre l'intérieur et l'extérieur.
   </p>
@@ -141,7 +141,7 @@
 </section>
 
 <section class="mt-4">
-  <h2>4. Consultation et conseil</h2>
+  <h2 id="conseil">4. Consultation et conseil</h2>
   <p>
     Avant de vous engager, bénéficiez d'une consultation professionnelle pour affiner votre projet et optimiser vos investissements.
   </p>
@@ -196,7 +196,7 @@
 </section>
 
 <section class="mt-4">
-  <h2>Nos honoraires</h2>
+  <h2 id="honoraires">Nos honoraires</h2>
   <p>
     Les honoraires de maîtrise d'œuvre rémunèrent la mission décrite ci-dessus : conception,
     permis de construire, consultation des entreprises, direction de l'exécution des travaux et
@@ -223,8 +223,9 @@
   <p>Maîtrise d'œuvre • Construction neuve • Rénovation • Extension</p>
   <p class="footer-rappel">Bureau de maîtrise d'œuvre indépendant, pas un constructeur de maison individuelle.</p>
   <p style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 20px;">
-    📞 <a href="tel:+33665676881">06 65 67 68 81</a> •
-    ✉️ <a href="mailto:contact@cpconstructions.fr">contact@cpconstructions.fr</a>
+    <span class="footer-contact-item">📞 <a href="tel:+33665676881">06 65 67 68 81</a></span>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <span class="footer-contact-item">✉️ <a href="mailto:contact@cpconstructions.fr">contact@cpconstructions.fr</a></span>
   </p>
   <p class="footer-liens">
     <a href="mentions-legales.html">Mentions légales</a> ·
