@@ -3852,3 +3852,23 @@ main > section.container > .chantiers-carrousel { margin-top: 40px; }
   main > section.container > .grille-services,
   main > section.container > .chantiers-carrousel { margin-top: 28px; }
 }
+
+
+/* ---------- Photos au format libre ----------
+   Une photo de projet est recadrée en 16/10 par défaut. « photo-libre »
+   garde le format du fichier (portrait, 4/3…), indiqué par --ratio
+   (largeur / hauteur) dans l'attribut style de la figure. */
+.photo-projet.photo-libre { aspect-ratio: var(--ratio, 16 / 10); }
+
+/* Rangée de photos de formats différents, toutes à la même hauteur :
+   chacune reçoit une largeur proportionnelle à son ratio. Sur téléphone
+   elles s'empilent, comme le reste de la galerie. */
+@media (min-width: 861px) {
+  .galerie.galerie--ligne { display: flex; align-items: flex-start; gap: 24px; }
+  .galerie--ligne > .photo-projet {
+    flex-grow: var(--ratio, 1.6);
+    flex-shrink: 1;
+    flex-basis: 0%;
+    min-width: 0;
+  }
+}

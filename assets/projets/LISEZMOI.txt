@@ -8,6 +8,18 @@ Maison neuve de Magny-le-Désert :
 Ces deux fichiers alimentent la page projets/magny-le-desert.html ainsi
 que la vignette du projet sur l'accueil et sur la page Projets.
 
+Maison neuve de Saint-Julien-sur-Sarthe (chantier achevé en octobre 2026) :
+
+  saintjulien-1.webp   douche effet marbre vert (portrait)
+  saintjulien-2.webp   salle d'eau sous rampant (paysage) — sert aussi de
+                       vignette sur l'accueil et la page Projets
+  saintjulien-3.webp   tableau électrique (portrait)
+
+Ces fichiers alimentent la page projets/saint-julien-sur-sarthe.html, dont
+le journal de chantier reprend les photos assets/chantiers/saintjulien-*.webp.
+Une photo en hauteur se pose avec la classe « photo-libre » et son ratio
+(voir la page) : elle n'est alors pas recadrée en 16/10.
+
 Format : paysage, 1600 px de large environ, moins de 500 Ko.
 Sans ces fichiers, un dégradé de repli prend la place et les pages
 restent présentables.
