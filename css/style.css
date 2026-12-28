@@ -1094,8 +1094,7 @@ footer a:focus-visible,
 
 footer {
   margin-top: 96px;
-  padding: 56px var(--gouttiere) 44px;
-  text-align: center;
+  padding: 64px var(--gouttiere) 32px;
   color: #fff;
   border-radius: var(--r-xl) var(--r-xl) 0 0;
   background: var(--nuit);
@@ -1103,6 +1102,51 @@ footer {
 
 footer p { margin: 0 0 12px; font-size: 15px; }
 footer a { color: var(--ocre-clair); font-weight: 600; }
+
+.footer-haut {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  text-align: left;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+}
+
+.footer-nom {
+  font-family: var(--police-titre);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.footer-colonne nav,
+.footer-colonne { display: flex; flex-direction: column; }
+.footer-colonne a { margin-bottom: 10px; }
+.footer-colonne a:last-child { margin-bottom: 0; }
+
+.footer-titre-colonne {
+  color: rgba(255,255,255,.55);
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  margin: 0 0 14px;
+}
+
+.footer-bas {
+  max-width: 1180px;
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  text-align: left;
+}
+
+.footer-copyright { font-size: 12px; opacity: .7; margin: 0; }
 
 
 /* ---------- Apparitions au défilement ---------- */
@@ -1221,6 +1265,8 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   .dpe-lien-charger { width: 100%; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   footer { margin-top: 64px; border-radius: var(--r-l) var(--r-l) 0 0; }
+  .footer-haut { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bas { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
 
 
@@ -3509,14 +3555,13 @@ main[tabindex]:focus, main[tabindex]:focus-visible { outline: none; }
 .footer-rappel {
   font-size: 13px !important;
   opacity: .85;
-  max-width: 480px;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  max-width: 420px;
+  margin-top: 4px !important;
 }
 
 .footer-liens {
   font-size: 13px !important;
-  margin-top: 4px !important;
+  margin: 0 !important;
 }
 
 .footer-liens a { font-weight: 400; opacity: .9; }
