@@ -301,15 +301,14 @@ nav.main a.active { color: var(--nuit); background: var(--ocre); }
   overflow: hidden;
   background: var(--fond-tiede);
   border-radius: 0 0 var(--r-xl) var(--r-xl);
-  padding: 150px var(--gouttiere) 84px;
+  padding: 150px 0 0 var(--gouttiere);
 
-  /* Texte à gauche, une seule grande photo à droite : le cadrage reste
-     lisible (toiture et façade entières), plutôt que deux bandeaux
-     recadrés qui ne montrent jamais la maison en entier. */
+  /* Colonne de texte à largeur confortable, photo qui prend le reste et
+     va jusqu'au bord — plus éditorial qu'une grille 50/50 symétrique. */
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  align-items: center;
-  gap: 56px;
+  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 48px;
 }
 
 
@@ -319,6 +318,8 @@ nav.main a.active { color: var(--nuit); background: var(--ocre); }
 .hero-texte {
   position: relative;
   z-index: 1;
+  padding: 0 40px 72px 0;
+  align-self: center;
 }
 
 .hero .surtitre {
@@ -358,6 +359,35 @@ nav.main a.active { color: var(--nuit); background: var(--ocre); }
   flex-wrap: wrap;
 }
 
+/* Accès rapide par type de projet : on laisse le visiteur se reconnaître
+   tout de suite, sans attendre la section « Nos services » plus bas. */
+.hero-services {
+  display: flex;
+  gap: 1px;
+  background: var(--filet);
+  border: 1px solid var(--filet);
+  border-radius: var(--r-s);
+  overflow: hidden;
+  margin: 28px 0 0;
+  max-width: 460px;
+}
+.hero-services a {
+  flex: 1;
+  background: var(--fond);
+  color: var(--brun-texte);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 13px 8px;
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+}
+.hero-services a:hover,
+.hero-services a:focus-visible {
+  background: var(--nuit);
+  color: #fff;
+}
+
 /* Preuve courte sous les actions : remplie en JS à partir du même
    avis.json que le bandeau d'avis plus bas, jamais figée en dur. La
    place reste réservée dès le premier rendu (visibility, pas
@@ -382,13 +412,13 @@ nav.main a.active { color: var(--nuit); background: var(--ocre); }
 
 /* --- Photo --- */
 
+/* La photo va jusqu'au bord droit et bas du hero (pas de carte flottante
+   avec marge tout autour) : seul l'angle, déjà arrondi par .hero avec
+   son overflow:hidden, la découpe. */
 .hero-photo {
   position: relative;
   z-index: 1;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--r-l);
-  overflow: hidden;
-  box-shadow: var(--ombre-l);
+  min-height: 420px;
   background: var(--filet);
 }
 
@@ -502,6 +532,27 @@ section h2::after {
   border-radius: var(--pilule);
   background: var(--brique);
 }
+
+/* Section pleine largeur à fond bleu nuit : rompt le rythme des fonds
+   clairs, comme demandé (alternance de fonds selon les sections). Le
+   terracotta reste réservé aux accents (filet sous le titre, numéros),
+   jamais en aplat de fond. */
+.section-sombre {
+  background: var(--nuit);
+  padding: 72px 0;
+}
+.section-sombre .surtitre-section { color: var(--ocre-clair); }
+.section-sombre h2 { color: #fff; }
+.section-sombre > .container > p { color: rgba(255,255,255,.72); }
+.section-sombre .card {
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.14);
+  box-shadow: none;
+}
+.section-sombre .card h3 { color: #fff; }
+.section-sombre .card p { color: rgba(255,255,255,.7); }
+.section-sombre .card::before { background: var(--brique-clair); }
+.section-sombre .card:hover { box-shadow: 0 20px 40px rgba(0,0,0,.35); }
 
 
 /* ---------- Cartes ---------- */
@@ -1138,8 +1189,8 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
     border-radius: 0 0 var(--r-l) var(--r-l);
     gap: 24px;
   }
-  .hero-texte { order: 1; }
-  .hero-photo { order: 2; aspect-ratio: 16 / 10; }
+  .hero-texte { order: 1; padding: 0; align-self: auto; }
+  .hero-photo { order: 2; aspect-ratio: 16 / 10; min-height: 0; border-radius: var(--r-l); overflow: hidden; }
 
   section { padding: 60px 0; }
 
