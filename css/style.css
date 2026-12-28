@@ -701,6 +701,61 @@ section h2::after {
   text-decoration: none;
 }
 
+/* ---------- Page Réalisations : rangées en vis-à-vis ----------
+   Les mêmes cartes .projet (réutilisées ailleurs en grille verticale, sur
+   l'accueil et la liste des chantiers) s'alignent ici en rangées pleine
+   largeur, photo et texte côte à côte, le côté de la photo alternant
+   d'un projet à l'autre — plus proche d'un portfolio que d'une grille de
+   fiches identiques. Scopé à .portfolio-liste pour ne rien changer aux
+   usages existants de .projet. */
+.portfolio-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  margin-top: 48px;
+}
+
+.portfolio-liste .projet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: stretch;
+  margin-bottom: 0;
+}
+
+.portfolio-liste .projet:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.portfolio-liste .projet:nth-child(even) .projet-image { order: 2; }
+.portfolio-liste .projet:nth-child(even) .projet-content { order: 1; }
+
+.portfolio-liste .projet-image { height: auto; min-height: 380px; }
+
+.portfolio-liste .projet-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 48px;
+}
+
+.portfolio-liste .projet h2 { font-size: 27px; }
+
+@media (max-width: 860px) {
+  .portfolio-liste { gap: 32px; }
+  .portfolio-liste .projet,
+  .portfolio-liste .projet:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+  .portfolio-liste .projet-image,
+  .portfolio-liste .projet:nth-child(even) .projet-image {
+    order: 1;
+    height: 240px;
+    min-height: 0;
+  }
+  .portfolio-liste .projet-content,
+  .portfolio-liste .projet:nth-child(even) .projet-content {
+    order: 2;
+    padding: 28px 22px;
+  }
+}
+
 
 /* ---------- Articles ---------- */
 
