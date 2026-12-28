@@ -3447,21 +3447,44 @@ main[tabindex]:focus, main[tabindex]:focus-visible { outline: none; }
   .grille-services { grid-template-columns: 1fr; }
 }
 
+/* Le titre se pose directement sur la photo (comme les légendes de
+   .photo-projet) : la photo domine, le texte de présentation reste seul
+   en dessous — priorité à l'image plutôt qu'à l'encadré de texte. */
 .service-photo {
   position: relative;
   overflow: hidden;
-  height: 190px;
+  height: 280px;
   background: var(--fond-tiede);
   background-size: cover;
   background-position: center;
   transition: transform var(--transition);
+  display: flex;
+  align-items: flex-end;
 }
+
+.service-photo h3 {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  padding: 48px 22px 18px;
+  background: linear-gradient(180deg, transparent, rgba(25,43,59,.78));
+  font-size: 20px;
+}
+
+/* Spécificité : l'emporte sur .carte-lien h3 a { color: inherit }, qui
+   suit sinon (texte terracotta illisible sur la photo sombre). */
+.carte-lien .service-photo h3 a {
+  color: #fff;
+  text-decoration: none;
+}
+.carte-lien .service-photo h3 a:hover { text-decoration: underline; }
 
 /* Léger agrandissement de la photo au survol, pas d'effet de brillance. */
 .service-card:hover .service-photo { transform: scale(1.04); }
 
-.service-body { padding: 26px 24px 28px; }
-.service-body h3, .service-body p { position: relative; }
+.service-body { padding: 20px 24px 28px; }
+.service-body p { position: relative; margin: 0; }
 
 
 /* ---------- Marqueur "à compléter" ----------
@@ -3941,6 +3964,15 @@ main > section.container > .surtitre-section {
    sept noms de ville : elles passent sur deux colonnes, en version
    compacte. La page « Zones d'intervention », dont les cartes portent
    une phrase d'explication, garde une colonne. */
+/* Sept cartes avec l'auto-fit générique de .grid isolaient la septième
+   seule sur sa ligne (3 colonnes à cette largeur). Quatre colonnes fixes
+   donnent 4 + 3 : plus discret qu'une carte esseulée. */
+@media (min-width: 601px) {
+  .grille-secteurs:not(.grille-secteurs--detail) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 @media (max-width: 600px) {
   .grille-secteurs:not(.grille-secteurs--detail) {
     grid-template-columns: 1fr 1fr;
