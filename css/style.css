@@ -1,42 +1,75 @@
 /* CP Constructions — charte vitrine
-   Brun brique et ocre doré repris du logo. Angles très arrondis, ombres
-   diffuses plutôt que traits durs, apparitions au défilement discrètes.
-   Le site doit rester lisible et rapide sur un téléphone en plein soleil. */
+   Direction artistique « magazine d'architecture » : bleu nuit, blanc
+   cassé et beige minéral en surfaces, terracotta réservée aux accents et
+   aux actions. Angles presque droits, filets fins plutôt que grandes
+   ombres, compositions éditoriales aérées. Le site doit rester lisible et
+   rapide sur un téléphone en plein soleil. */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../assets/fonts/manrope.woff2') format('woff2');
+}
 
 :root {
-  --brique: #7E3B2A;
-  --brique-fonce: #5C2A1B;
-  --brique-clair: #9A5340;
+  --brique: #A64E38;
+  --brique-fonce: #7E3A29;
+  --brique-clair: #BD7059;
   --ocre: #D29B48;
   --ocre-clair: #E8B966;
-  --encre: #1A2B36;
-  --brun-texte: #30251F;
-  --brun-gris: #5C5247;
-  --fond: #F7F5F0;
-  --fond-tiede: #F1EDE4;
+  --encre: #192B3B;
+  --anthracite: #252A30;
+  --brun-texte: var(--anthracite);
+  --brun-gris: #565D64;
+  --fond: #F8F7F4;
+  --fond-tiede: #E8DDCB;
   --surface: #fff;
-  --filet: #E6E0D4;
+  --filet: #DDD2BC;
   /* #6E7B84 à l'origine : 3,7 à 4,3:1 selon le fond, sous le seuil
      WCAG AA de 4,5:1 pour du texte courant (le token sert de couleur de
      texte dans 65 cas sur 67). Assombri à contraste vérifié, même
      teinte bleu-gris. */
   --gris: #5C6670;
 
-  /* Fond sombre du héros et de la barre : un espresso tiré du brun brique,
-     assez dense pour que le texte blanc passe sans effort. */
-  --nuit: #241310;
-  --nuit-clair: #3A211A;
+  /* Fond sombre des sections alternées et du pied de page : le même bleu
+     nuit que --encre, pour que l'encre du texte et les aplats sombres
+     appartiennent à la même famille de couleur. */
+  --nuit: #192B3B;
+  --nuit-clair: #243B4F;
 
-  --ombre-s: 0 1px 2px rgba(26,43,54,.04), 0 2px 6px rgba(26,43,54,.05);
-  --ombre-m: 0 2px 4px rgba(26,43,54,.05), 0 8px 24px rgba(26,43,54,.07);
-  --ombre-l: 0 4px 8px rgba(26,43,54,.06), 0 18px 48px rgba(26,43,54,.12);
+  --police-titre: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --police-texte: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI",
+                  Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --r-xs: 10px;
-  --r-s: 14px;
-  --r-m: 20px;
-  --r-l: 28px;
-  --r-xl: 36px;
-  --pilule: 999px;
+  --ombre-s: 0 1px 2px rgba(25,43,59,.05);
+  --ombre-m: 0 1px 2px rgba(25,43,59,.04), 0 6px 16px rgba(25,43,59,.06);
+  --ombre-l: 0 2px 4px rgba(25,43,59,.05), 0 14px 36px rgba(25,43,59,.10);
+
+  --r-xs: 2px;
+  --r-s: 3px;
+  --r-m: 4px;
+  --r-l: 6px;
+  --r-xl: 8px;
+  /* Un vrai demi-cercle (999px) à l'origine ; angle sobre désormais pour
+     l'esthétique éditoriale. Nom conservé : 27 usages (boutons, nav,
+     barres d'avancement) en dépendent déjà. */
+  --pilule: 4px;
 
   --transition: .35s cubic-bezier(.22,.61,.36,1);
 }
@@ -56,11 +89,19 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--encre);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-               "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--police-texte);
   -webkit-font-smoothing: antialiased;
   line-height: 1.65;
   overflow-x: hidden;
+}
+
+/* Les grands titres passent en serif éditorial ; le reste de l'interface
+   garde la sans-serif. Les composants qui veulent rester en sans-serif
+   (libellés, surtitres, boutons) le redisent explicitement plus bas. */
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  letter-spacing: -.01em;
 }
 
 a { color: var(--brique); text-decoration: none; }
@@ -88,7 +129,7 @@ header {
   justify-content: space-between;
   gap: 14px;
   border-radius: var(--pilule);
-  background: rgba(36,19,16,.72);
+  background: rgba(25,43,59,.72);
   border: 1px solid rgba(255,255,255,.1);
   backdrop-filter: saturate(180%) blur(16px);
   -webkit-backdrop-filter: saturate(180%) blur(16px);
@@ -98,8 +139,8 @@ header {
 /* Une fois qu'on a quitté le haut de page, la pilule se densifie pour
    rester lisible au-dessus du contenu clair. */
 header.detachee .header-inner {
-  background: rgba(36,19,16,.94);
-  box-shadow: 0 8px 30px rgba(26,43,54,.22);
+  background: rgba(25,43,59,.94);
+  box-shadow: 0 8px 30px rgba(25,43,59,.22);
 }
 
 /* Le logo est en brun sur fond transparent : il lui faut une pastille
@@ -271,26 +312,6 @@ nav.main a.active { color: var(--nuit); background: var(--ocre); }
   gap: 56px;
 }
 
-/* Halo ocre discret, désormais sur fond clair. */
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: -25%; right: -10%;
-  width: 46vw; height: 46vw;
-  min-width: 360px; min-height: 360px;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: .25;
-  background: radial-gradient(circle, rgba(210,155,72,.6), transparent 68%);
-  animation: derive 20s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-@keyframes derive {
-  from { transform: translate3d(0,0,0) scale(1); }
-  to   { transform: translate3d(4vw,7vh,0) scale(1.2); }
-}
 
 
 /* --- Colonne de texte --- */
@@ -479,7 +500,7 @@ section h2::after {
   height: 4px;
   margin: 18px auto 0;
   border-radius: var(--pilule);
-  background: linear-gradient(90deg, var(--ocre), var(--brique-clair));
+  background: var(--brique);
 }
 
 
@@ -514,7 +535,7 @@ section h2::after {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--ocre), var(--brique-clair));
+  background: var(--brique);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--transition);
@@ -552,20 +573,14 @@ section h2::after {
   font-weight: 700;
   letter-spacing: .04em;
   color: var(--brique);
-  background: linear-gradient(135deg, var(--fond-tiede), #E2D8C6);
+  background: var(--fond-tiede);
+  background-size: cover;
+  background-position: center;
+  transition: transform var(--transition);
 }
 
-/* Balayage lumineux au survol, en attendant les vraies photos. */
-.projet-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%);
-  transform: translateX(-100%);
-  transition: transform .9s cubic-bezier(.22,.61,.36,1);
-}
-
-.projet:hover .projet-image::after { transform: translateX(100%); }
+/* Léger agrandissement de la photo au survol, pas d'effet de brillance. */
+.projet:hover .projet-image { transform: scale(1.04); }
 
 /* Vignette des chantiers en cours, sur l'accueil : un petit diaporama
    plutôt qu'une photo unique, pour donner un aperçu du déroulé du
@@ -596,9 +611,9 @@ section h2::after {
   grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
   gap: 18px;
   margin: 22px 0;
-  padding: 20px;
-  border-radius: var(--r-s);
-  background: var(--fond);
+  padding: 18px 0;
+  border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet);
 }
 
 .meta-item { font-size: 13px; }
@@ -951,7 +966,7 @@ footer a:focus-visible,
 }
 
 .simulateur-resultat {
-  background: linear-gradient(160deg, var(--brique), var(--nuit));
+  background: var(--nuit);
   border-radius: var(--r-l);
   box-shadow: var(--ombre-l);
   padding: 40px 32px;
@@ -1032,7 +1047,7 @@ footer {
   text-align: center;
   color: #fff;
   border-radius: var(--r-xl) var(--r-xl) 0 0;
-  background: linear-gradient(160deg, var(--brique), var(--nuit));
+  background: var(--nuit);
 }
 
 footer p { margin: 0 0 12px; font-size: 15px; }
@@ -1084,7 +1099,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
     flex-direction: column;
     flex-wrap: nowrap;
     gap: 2px;
-    background: rgba(36,19,16,.97);
+    background: rgba(25,43,59,.97);
     border: 1px solid rgba(255,255,255,.1);
     border-radius: var(--r-l);
     padding: 10px;
@@ -1192,7 +1207,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   margin: 0 0 44px;
   aspect-ratio: 16 / 10;
   border-radius: var(--r-l);
-  background: linear-gradient(140deg, #C9BFAC, #7E6F58);
+  background: var(--fond-tiede);
   box-shadow: var(--ombre-m);
 }
 
@@ -1306,7 +1321,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   padding: 0;
   border: 1px solid rgba(255,255,255,.28);
   border-radius: 50%;
-  background: rgba(36,19,16,.72);
+  background: rgba(25,43,59,.72);
   color: #fff;
   font: inherit;
   font-size: 26px;
@@ -1333,7 +1348,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   font-size: 13px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(180deg, transparent, rgba(26,19,16,.75));
+  background: linear-gradient(180deg, transparent, rgba(25,43,59,.75));
 }
 
 /* Vidéo de chantier, filmée verticalement au téléphone : on respecte son
@@ -1389,7 +1404,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
    téléchargeait dès l'arrivée. Le dégradé tient la place en attendant,
    et suffit si le script ne tourne pas. */
 .projet-image[data-photo="1"] {
-  background-image: linear-gradient(140deg, #C9BFAC, #7E6F58);
+  background-color: var(--fond-tiede);
   background-size: cover;
   background-position: center;
   color: transparent;
@@ -1535,7 +1550,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
      (jamais par une variable CSS --photo) : une url() portée par une
      variable personnalisée se résout par rapport à ce fichier CSS et non
      à la page HTML, ce qui casserait tout chemin relatif. */
-  background-image: linear-gradient(150deg, #C9BFAC, #7E6F58);
+  background-color: var(--fond-tiede);
   background-size: cover;
   background-position: center;
 }
@@ -1559,7 +1574,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   height: 100%;
   width: 0;
   border-radius: var(--pilule);
-  background: linear-gradient(90deg, var(--ocre), var(--brique-clair));
+  background: var(--brique);
   transition: width 1.2s cubic-bezier(.22,.61,.36,1);
 }
 
@@ -1568,6 +1583,77 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   font-size: 13px;
   font-weight: 600;
   color: var(--brique);
+}
+
+
+/* ---------- Frise d'avancement (fiche chantier) ----------
+   Les huit grandes phases d'une construction, dans l'ordre. Seules les
+   phases réellement confirmées (texte ou photos du chantier) sont
+   marquées « faites » ou « en cours » ; les suivantes restent à venir,
+   jamais déduites ou anticipées. */
+
+.frise-etapes {
+  display: flex;
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.frise-etapes::-webkit-scrollbar { display: none; }
+
+.frise-etapes li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 96px;
+  padding-top: 26px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--gris);
+}
+
+.frise-etapes li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--filet);
+  z-index: 1;
+}
+
+.frise-etapes li::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: var(--filet);
+}
+.frise-etapes li:first-child::after { display: none; }
+
+.frise-etapes li.fait { color: var(--anthracite); }
+.frise-etapes li.fait::before { background: var(--brique); border-color: var(--brique); }
+.frise-etapes li.fait::after { background: var(--brique); }
+
+.frise-etapes li.en-cours { color: var(--brique); font-weight: 700; }
+.frise-etapes li.en-cours::before {
+  background: var(--surface);
+  border-color: var(--brique);
+  box-shadow: 0 0 0 4px rgba(166,78,56,.16);
+}
+
+@media (max-width: 640px) {
+  .frise-etapes { justify-content: flex-start; }
+  .frise-etapes li { flex: 0 0 auto; min-width: 84px; }
 }
 
 @media (max-width: 860px) {
@@ -1604,7 +1690,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   border-radius: var(--r-xl);
   overflow: hidden;
   box-shadow: var(--ombre-l);
-  background: linear-gradient(150deg, var(--brique) 0%, var(--nuit) 100%);
+  background: var(--nuit);
 }
 
 .bandeau-dpe-texte {
@@ -1631,7 +1717,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
 .bandeau-dpe-visuel {
   position: relative;
   min-height: 220px;
-  background: linear-gradient(160deg, var(--ocre-clair), var(--ocre));
+  background: var(--ocre);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3314,21 +3400,14 @@ main[tabindex]:focus, main[tabindex]:focus-visible { outline: none; }
   position: relative;
   overflow: hidden;
   height: 190px;
-  background: linear-gradient(135deg, var(--fond-tiede), #E2D8C6);
+  background: var(--fond-tiede);
   background-size: cover;
   background-position: center;
+  transition: transform var(--transition);
 }
 
-.service-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%);
-  transform: translateX(-100%);
-  transition: transform .9s cubic-bezier(.22,.61,.36,1);
-}
-
-.service-card:hover .service-photo::after { transform: translateX(100%); }
+/* Léger agrandissement de la photo au survol, pas d'effet de brillance. */
+.service-card:hover .service-photo { transform: scale(1.04); }
 
 .service-body { padding: 26px 24px 28px; }
 .service-body h3, .service-body p { position: relative; }
@@ -3683,7 +3762,7 @@ section.mt-4:last-of-type { padding-bottom: 0; }
   aspect-ratio: 1;
   max-width: 260px;
   border-radius: var(--r-l);
-  background: linear-gradient(150deg, var(--brique-clair), var(--nuit-clair));
+  background: var(--nuit);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3720,7 +3799,7 @@ section.mt-4:last-of-type { padding-bottom: 0; }
   width: 56px;
   height: 56px;
   border-radius: var(--r-m);
-  background: linear-gradient(135deg, var(--brique-clair), var(--brique-fonce));
+  background: var(--brique);
   display: flex;
   align-items: center;
   justify-content: center;
