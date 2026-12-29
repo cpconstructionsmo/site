@@ -1,42 +1,75 @@
 /* CP Constructions — charte vitrine
-   Brun brique et ocre doré repris du logo. Angles très arrondis, ombres
-   diffuses plutôt que traits durs, apparitions au défilement discrètes.
-   Le site doit rester lisible et rapide sur un téléphone en plein soleil. */
+   Direction artistique « magazine d'architecture » : bleu nuit, blanc
+   cassé et beige minéral en surfaces, terracotta réservée aux accents et
+   aux actions. Angles presque droits, filets fins plutôt que grandes
+   ombres, compositions éditoriales aérées. Le site doit rester lisible et
+   rapide sur un téléphone en plein soleil. */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../assets/fonts/manrope.woff2') format('woff2');
+}
 
 :root {
-  --brique: #7E3B2A;
-  --brique-fonce: #5C2A1B;
-  --brique-clair: #9A5340;
+  --brique: #A64E38;
+  --brique-fonce: #7E3A29;
+  --brique-clair: #BD7059;
   --ocre: #D29B48;
   --ocre-clair: #E8B966;
-  --encre: #1A2B36;
-  --brun-texte: #30251F;
-  --brun-gris: #5C5247;
-  --fond: #F7F5F0;
-  --fond-tiede: #F1EDE4;
+  --encre: #192B3B;
+  --anthracite: #252A30;
+  --brun-texte: var(--anthracite);
+  --brun-gris: #565D64;
+  --fond: #F8F7F4;
+  --fond-tiede: #E8DDCB;
   --surface: #fff;
-  --filet: #E6E0D4;
+  --filet: #DDD2BC;
   /* #6E7B84 à l'origine : 3,7 à 4,3:1 selon le fond, sous le seuil
      WCAG AA de 4,5:1 pour du texte courant (le token sert de couleur de
      texte dans 65 cas sur 67). Assombri à contraste vérifié, même
      teinte bleu-gris. */
   --gris: #5C6670;
 
-  /* Fond sombre du héros et de la barre : un espresso tiré du brun brique,
-     assez dense pour que le texte blanc passe sans effort. */
-  --nuit: #241310;
-  --nuit-clair: #3A211A;
+  /* Fond sombre des sections alternées et du pied de page : le même bleu
+     nuit que --encre, pour que l'encre du texte et les aplats sombres
+     appartiennent à la même famille de couleur. */
+  --nuit: #192B3B;
+  --nuit-clair: #243B4F;
 
-  --ombre-s: 0 1px 2px rgba(26,43,54,.04), 0 2px 6px rgba(26,43,54,.05);
-  --ombre-m: 0 2px 4px rgba(26,43,54,.05), 0 8px 24px rgba(26,43,54,.07);
-  --ombre-l: 0 4px 8px rgba(26,43,54,.06), 0 18px 48px rgba(26,43,54,.12);
+  --police-titre: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --police-texte: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI",
+                  Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --r-xs: 10px;
-  --r-s: 14px;
-  --r-m: 20px;
-  --r-l: 28px;
-  --r-xl: 36px;
-  --pilule: 999px;
+  --ombre-s: 0 1px 2px rgba(25,43,59,.05);
+  --ombre-m: 0 1px 2px rgba(25,43,59,.04), 0 6px 16px rgba(25,43,59,.06);
+  --ombre-l: 0 2px 4px rgba(25,43,59,.05), 0 14px 36px rgba(25,43,59,.10);
+
+  --r-xs: 2px;
+  --r-s: 3px;
+  --r-m: 4px;
+  --r-l: 6px;
+  --r-xl: 8px;
+  /* Un vrai demi-cercle (999px) à l'origine ; angle sobre désormais pour
+     l'esthétique éditoriale. Nom conservé : 27 usages (boutons, nav,
+     barres d'avancement) en dépendent déjà. */
+  --pilule: 4px;
 
   --transition: .35s cubic-bezier(.22,.61,.36,1);
 }
@@ -56,11 +89,19 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--encre);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-               "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--police-texte);
   -webkit-font-smoothing: antialiased;
   line-height: 1.65;
   overflow-x: hidden;
+}
+
+/* Les grands titres passent en serif éditorial ; le reste de l'interface
+   garde la sans-serif. Les composants qui veulent rester en sans-serif
+   (libellés, surtitres, boutons) le redisent explicitement plus bas. */
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  letter-spacing: -.01em;
 }
 
 a { color: var(--brique); text-decoration: none; }
@@ -88,7 +129,7 @@ header {
   justify-content: space-between;
   gap: 14px;
   border-radius: var(--pilule);
-  background: rgba(36,19,16,.72);
+  background: rgba(25,43,59,.72);
   border: 1px solid rgba(255,255,255,.1);
   backdrop-filter: saturate(180%) blur(16px);
   -webkit-backdrop-filter: saturate(180%) blur(16px);
@@ -98,8 +139,8 @@ header {
 /* Une fois qu'on a quitté le haut de page, la pilule se densifie pour
    rester lisible au-dessus du contenu clair. */
 header.detachee .header-inner {
-  background: rgba(36,19,16,.94);
-  box-shadow: 0 8px 30px rgba(26,43,54,.22);
+  background: rgba(25,43,59,.94);
+  box-shadow: 0 8px 30px rgba(25,43,59,.22);
 }
 
 /* Le logo est en brun sur fond transparent : il lui faut une pastille
@@ -260,37 +301,16 @@ nav.main a.active { color: var(--nuit); background: var(--ocre); }
   overflow: hidden;
   background: var(--fond-tiede);
   border-radius: 0 0 var(--r-xl) var(--r-xl);
-  padding: 150px var(--gouttiere) 84px;
+  padding: 150px 0 0 var(--gouttiere);
 
-  /* Texte à gauche, une seule grande photo à droite : le cadrage reste
-     lisible (toiture et façade entières), plutôt que deux bandeaux
-     recadrés qui ne montrent jamais la maison en entier. */
+  /* Colonne de texte à largeur confortable, photo qui prend le reste et
+     va jusqu'au bord — plus éditorial qu'une grille 50/50 symétrique. */
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  align-items: center;
-  gap: 56px;
+  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 48px;
 }
 
-/* Halo ocre discret, désormais sur fond clair. */
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: -25%; right: -10%;
-  width: 46vw; height: 46vw;
-  min-width: 360px; min-height: 360px;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: .25;
-  background: radial-gradient(circle, rgba(210,155,72,.6), transparent 68%);
-  animation: derive 20s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-@keyframes derive {
-  from { transform: translate3d(0,0,0) scale(1); }
-  to   { transform: translate3d(4vw,7vh,0) scale(1.2); }
-}
 
 
 /* --- Colonne de texte --- */
@@ -298,6 +318,8 @@ nav.main a.active { color: var(--nuit); background: var(--ocre); }
 .hero-texte {
   position: relative;
   z-index: 1;
+  padding: 0 40px 72px 0;
+  align-self: center;
 }
 
 .hero .surtitre {
@@ -337,6 +359,35 @@ nav.main a.active { color: var(--nuit); background: var(--ocre); }
   flex-wrap: wrap;
 }
 
+/* Accès rapide par type de projet : on laisse le visiteur se reconnaître
+   tout de suite, sans attendre la section « Nos services » plus bas. */
+.hero-services {
+  display: flex;
+  gap: 1px;
+  background: var(--filet);
+  border: 1px solid var(--filet);
+  border-radius: var(--r-s);
+  overflow: hidden;
+  margin: 28px 0 0;
+  max-width: 460px;
+}
+.hero-services a {
+  flex: 1;
+  background: var(--fond);
+  color: var(--brun-texte);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 13px 8px;
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+}
+.hero-services a:hover,
+.hero-services a:focus-visible {
+  background: var(--nuit);
+  color: #fff;
+}
+
 /* Preuve courte sous les actions : remplie en JS à partir du même
    avis.json que le bandeau d'avis plus bas, jamais figée en dur. La
    place reste réservée dès le premier rendu (visibility, pas
@@ -361,13 +412,13 @@ nav.main a.active { color: var(--nuit); background: var(--ocre); }
 
 /* --- Photo --- */
 
+/* La photo va jusqu'au bord droit et bas du hero (pas de carte flottante
+   avec marge tout autour) : seul l'angle, déjà arrondi par .hero avec
+   son overflow:hidden, la découpe. */
 .hero-photo {
   position: relative;
   z-index: 1;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--r-l);
-  overflow: hidden;
-  box-shadow: var(--ombre-l);
+  min-height: 420px;
   background: var(--filet);
 }
 
@@ -479,8 +530,29 @@ section h2::after {
   height: 4px;
   margin: 18px auto 0;
   border-radius: var(--pilule);
-  background: linear-gradient(90deg, var(--ocre), var(--brique-clair));
+  background: var(--brique);
 }
+
+/* Section pleine largeur à fond bleu nuit : rompt le rythme des fonds
+   clairs, comme demandé (alternance de fonds selon les sections). Le
+   terracotta reste réservé aux accents (filet sous le titre, numéros),
+   jamais en aplat de fond. */
+.section-sombre {
+  background: var(--nuit);
+  padding: 72px 0;
+}
+.section-sombre .surtitre-section { color: var(--ocre-clair); }
+.section-sombre h2 { color: #fff; }
+.section-sombre > .container > p { color: rgba(255,255,255,.72); }
+.section-sombre .card {
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.14);
+  box-shadow: none;
+}
+.section-sombre .card h3 { color: #fff; }
+.section-sombre .card p { color: rgba(255,255,255,.7); }
+.section-sombre .card::before { background: var(--brique-clair); }
+.section-sombre .card:hover { box-shadow: 0 20px 40px rgba(0,0,0,.35); }
 
 
 /* ---------- Cartes ---------- */
@@ -514,7 +586,7 @@ section h2::after {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--ocre), var(--brique-clair));
+  background: var(--brique);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--transition);
@@ -552,20 +624,14 @@ section h2::after {
   font-weight: 700;
   letter-spacing: .04em;
   color: var(--brique);
-  background: linear-gradient(135deg, var(--fond-tiede), #E2D8C6);
+  background: var(--fond-tiede);
+  background-size: cover;
+  background-position: center;
+  transition: transform var(--transition);
 }
 
-/* Balayage lumineux au survol, en attendant les vraies photos. */
-.projet-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%);
-  transform: translateX(-100%);
-  transition: transform .9s cubic-bezier(.22,.61,.36,1);
-}
-
-.projet:hover .projet-image::after { transform: translateX(100%); }
+/* Léger agrandissement de la photo au survol, pas d'effet de brillance. */
+.projet:hover .projet-image { transform: scale(1.04); }
 
 /* Vignette des chantiers en cours, sur l'accueil : un petit diaporama
    plutôt qu'une photo unique, pour donner un aperçu du déroulé du
@@ -596,9 +662,9 @@ section h2::after {
   grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
   gap: 18px;
   margin: 22px 0;
-  padding: 20px;
-  border-radius: var(--r-s);
-  background: var(--fond);
+  padding: 18px 0;
+  border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet);
 }
 
 .meta-item { font-size: 13px; }
@@ -633,6 +699,61 @@ section h2::after {
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(126,59,42,.3);
   text-decoration: none;
+}
+
+/* ---------- Page Réalisations : rangées en vis-à-vis ----------
+   Les mêmes cartes .projet (réutilisées ailleurs en grille verticale, sur
+   l'accueil et la liste des chantiers) s'alignent ici en rangées pleine
+   largeur, photo et texte côte à côte, le côté de la photo alternant
+   d'un projet à l'autre — plus proche d'un portfolio que d'une grille de
+   fiches identiques. Scopé à .portfolio-liste pour ne rien changer aux
+   usages existants de .projet. */
+.portfolio-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  margin-top: 48px;
+}
+
+.portfolio-liste .projet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: stretch;
+  margin-bottom: 0;
+}
+
+.portfolio-liste .projet:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.portfolio-liste .projet:nth-child(even) .projet-image { order: 2; }
+.portfolio-liste .projet:nth-child(even) .projet-content { order: 1; }
+
+.portfolio-liste .projet-image { height: auto; min-height: 380px; }
+
+.portfolio-liste .projet-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 48px;
+}
+
+.portfolio-liste .projet h2 { font-size: 27px; }
+
+@media (max-width: 860px) {
+  .portfolio-liste { gap: 32px; }
+  .portfolio-liste .projet,
+  .portfolio-liste .projet:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+  .portfolio-liste .projet-image,
+  .portfolio-liste .projet:nth-child(even) .projet-image {
+    order: 1;
+    height: 240px;
+    min-height: 0;
+  }
+  .portfolio-liste .projet-content,
+  .portfolio-liste .projet:nth-child(even) .projet-content {
+    order: 2;
+    padding: 28px 22px;
+  }
 }
 
 
@@ -951,7 +1072,7 @@ footer a:focus-visible,
 }
 
 .simulateur-resultat {
-  background: linear-gradient(160deg, var(--brique), var(--nuit));
+  background: var(--nuit);
   border-radius: var(--r-l);
   box-shadow: var(--ombre-l);
   padding: 40px 32px;
@@ -1028,15 +1149,59 @@ footer a:focus-visible,
 
 footer {
   margin-top: 96px;
-  padding: 56px var(--gouttiere) 44px;
-  text-align: center;
+  padding: 64px var(--gouttiere) 32px;
   color: #fff;
   border-radius: var(--r-xl) var(--r-xl) 0 0;
-  background: linear-gradient(160deg, var(--brique), var(--nuit));
+  background: var(--nuit);
 }
 
 footer p { margin: 0 0 12px; font-size: 15px; }
 footer a { color: var(--ocre-clair); font-weight: 600; }
+
+.footer-haut {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  text-align: left;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+}
+
+.footer-nom {
+  font-family: var(--police-titre);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.footer-colonne nav,
+.footer-colonne { display: flex; flex-direction: column; }
+.footer-colonne a { margin-bottom: 10px; }
+.footer-colonne a:last-child { margin-bottom: 0; }
+
+.footer-titre-colonne {
+  color: rgba(255,255,255,.55);
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  margin: 0 0 14px;
+}
+
+.footer-bas {
+  max-width: 1180px;
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  text-align: left;
+}
+
+.footer-copyright { font-size: 12px; opacity: .7; margin: 0; }
 
 
 /* ---------- Apparitions au défilement ---------- */
@@ -1084,7 +1249,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
     flex-direction: column;
     flex-wrap: nowrap;
     gap: 2px;
-    background: rgba(36,19,16,.97);
+    background: rgba(25,43,59,.97);
     border: 1px solid rgba(255,255,255,.1);
     border-radius: var(--r-l);
     padding: 10px;
@@ -1123,8 +1288,8 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
     border-radius: 0 0 var(--r-l) var(--r-l);
     gap: 24px;
   }
-  .hero-texte { order: 1; }
-  .hero-photo { order: 2; aspect-ratio: 16 / 10; }
+  .hero-texte { order: 1; padding: 0; align-self: auto; }
+  .hero-photo { order: 2; aspect-ratio: 16 / 10; min-height: 0; border-radius: var(--r-l); overflow: hidden; }
 
   section { padding: 60px 0; }
 
@@ -1155,6 +1320,8 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   .dpe-lien-charger { width: 100%; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   footer { margin-top: 64px; border-radius: var(--r-l) var(--r-l) 0 0; }
+  .footer-haut { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bas { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
 
 
@@ -1192,7 +1359,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   margin: 0 0 44px;
   aspect-ratio: 16 / 10;
   border-radius: var(--r-l);
-  background: linear-gradient(140deg, #C9BFAC, #7E6F58);
+  background: var(--fond-tiede);
   box-shadow: var(--ombre-m);
 }
 
@@ -1306,7 +1473,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   padding: 0;
   border: 1px solid rgba(255,255,255,.28);
   border-radius: 50%;
-  background: rgba(36,19,16,.72);
+  background: rgba(25,43,59,.72);
   color: #fff;
   font: inherit;
   font-size: 26px;
@@ -1333,7 +1500,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   font-size: 13px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(180deg, transparent, rgba(26,19,16,.75));
+  background: linear-gradient(180deg, transparent, rgba(25,43,59,.75));
 }
 
 /* Vidéo de chantier, filmée verticalement au téléphone : on respecte son
@@ -1389,7 +1556,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
    téléchargeait dès l'arrivée. Le dégradé tient la place en attendant,
    et suffit si le script ne tourne pas. */
 .projet-image[data-photo="1"] {
-  background-image: linear-gradient(140deg, #C9BFAC, #7E6F58);
+  background-color: var(--fond-tiede);
   background-size: cover;
   background-position: center;
   color: transparent;
@@ -1535,7 +1702,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
      (jamais par une variable CSS --photo) : une url() portée par une
      variable personnalisée se résout par rapport à ce fichier CSS et non
      à la page HTML, ce qui casserait tout chemin relatif. */
-  background-image: linear-gradient(150deg, #C9BFAC, #7E6F58);
+  background-color: var(--fond-tiede);
   background-size: cover;
   background-position: center;
 }
@@ -1559,7 +1726,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   height: 100%;
   width: 0;
   border-radius: var(--pilule);
-  background: linear-gradient(90deg, var(--ocre), var(--brique-clair));
+  background: var(--brique);
   transition: width 1.2s cubic-bezier(.22,.61,.36,1);
 }
 
@@ -1568,6 +1735,77 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   font-size: 13px;
   font-weight: 600;
   color: var(--brique);
+}
+
+
+/* ---------- Frise d'avancement (fiche chantier) ----------
+   Les huit grandes phases d'une construction, dans l'ordre. Seules les
+   phases réellement confirmées (texte ou photos du chantier) sont
+   marquées « faites » ou « en cours » ; les suivantes restent à venir,
+   jamais déduites ou anticipées. */
+
+.frise-etapes {
+  display: flex;
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.frise-etapes::-webkit-scrollbar { display: none; }
+
+.frise-etapes li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 96px;
+  padding-top: 26px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--gris);
+}
+
+.frise-etapes li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--filet);
+  z-index: 1;
+}
+
+.frise-etapes li::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: var(--filet);
+}
+.frise-etapes li:first-child::after { display: none; }
+
+.frise-etapes li.fait { color: var(--anthracite); }
+.frise-etapes li.fait::before { background: var(--brique); border-color: var(--brique); }
+.frise-etapes li.fait::after { background: var(--brique); }
+
+.frise-etapes li.en-cours { color: var(--brique); font-weight: 700; }
+.frise-etapes li.en-cours::before {
+  background: var(--surface);
+  border-color: var(--brique);
+  box-shadow: 0 0 0 4px rgba(166,78,56,.16);
+}
+
+@media (max-width: 640px) {
+  .frise-etapes { justify-content: flex-start; }
+  .frise-etapes li { flex: 0 0 auto; min-width: 84px; }
 }
 
 @media (max-width: 860px) {
@@ -1604,7 +1842,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
   border-radius: var(--r-xl);
   overflow: hidden;
   box-shadow: var(--ombre-l);
-  background: linear-gradient(150deg, var(--brique) 0%, var(--nuit) 100%);
+  background: var(--nuit);
 }
 
 .bandeau-dpe-texte {
@@ -1631,7 +1869,7 @@ footer a { color: var(--ocre-clair); font-weight: 600; }
 .bandeau-dpe-visuel {
   position: relative;
   min-height: 220px;
-  background: linear-gradient(160deg, var(--ocre-clair), var(--ocre));
+  background: var(--ocre);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3310,28 +3548,44 @@ main[tabindex]:focus, main[tabindex]:focus-visible { outline: none; }
   .grille-services { grid-template-columns: 1fr; }
 }
 
+/* Le titre se pose directement sur la photo (comme les légendes de
+   .photo-projet) : la photo domine, le texte de présentation reste seul
+   en dessous — priorité à l'image plutôt qu'à l'encadré de texte. */
 .service-photo {
   position: relative;
   overflow: hidden;
-  height: 190px;
-  background: linear-gradient(135deg, var(--fond-tiede), #E2D8C6);
+  height: 280px;
+  background: var(--fond-tiede);
   background-size: cover;
   background-position: center;
+  transition: transform var(--transition);
+  display: flex;
+  align-items: flex-end;
 }
 
-.service-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%);
-  transform: translateX(-100%);
-  transition: transform .9s cubic-bezier(.22,.61,.36,1);
+.service-photo h3 {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  padding: 48px 22px 18px;
+  background: linear-gradient(180deg, transparent, rgba(25,43,59,.78));
+  font-size: 20px;
 }
 
-.service-card:hover .service-photo::after { transform: translateX(100%); }
+/* Spécificité : l'emporte sur .carte-lien h3 a { color: inherit }, qui
+   suit sinon (texte terracotta illisible sur la photo sombre). */
+.carte-lien .service-photo h3 a {
+  color: #fff;
+  text-decoration: none;
+}
+.carte-lien .service-photo h3 a:hover { text-decoration: underline; }
 
-.service-body { padding: 26px 24px 28px; }
-.service-body h3, .service-body p { position: relative; }
+/* Léger agrandissement de la photo au survol, pas d'effet de brillance. */
+.service-card:hover .service-photo { transform: scale(1.04); }
+
+.service-body { padding: 20px 24px 28px; }
+.service-body p { position: relative; margin: 0; }
 
 
 /* ---------- Marqueur "à compléter" ----------
@@ -3356,14 +3610,13 @@ main[tabindex]:focus, main[tabindex]:focus-visible { outline: none; }
 .footer-rappel {
   font-size: 13px !important;
   opacity: .85;
-  max-width: 480px;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  max-width: 420px;
+  margin-top: 4px !important;
 }
 
 .footer-liens {
   font-size: 13px !important;
-  margin-top: 4px !important;
+  margin: 0 !important;
 }
 
 .footer-liens a { font-weight: 400; opacity: .9; }
@@ -3683,7 +3936,7 @@ section.mt-4:last-of-type { padding-bottom: 0; }
   aspect-ratio: 1;
   max-width: 260px;
   border-radius: var(--r-l);
-  background: linear-gradient(150deg, var(--brique-clair), var(--nuit-clair));
+  background: var(--nuit);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3720,7 +3973,7 @@ section.mt-4:last-of-type { padding-bottom: 0; }
   width: 56px;
   height: 56px;
   border-radius: var(--r-m);
-  background: linear-gradient(135deg, var(--brique-clair), var(--brique-fonce));
+  background: var(--brique);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3811,6 +4064,15 @@ main > section.container > .surtitre-section {
    sept noms de ville : elles passent sur deux colonnes, en version
    compacte. La page « Zones d'intervention », dont les cartes portent
    une phrase d'explication, garde une colonne. */
+/* Sept cartes avec l'auto-fit générique de .grid isolaient la septième
+   seule sur sa ligne (3 colonnes à cette largeur). Quatre colonnes fixes
+   donnent 4 + 3 : plus discret qu'une carte esseulée. */
+@media (min-width: 601px) {
+  .grille-secteurs:not(.grille-secteurs--detail) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 @media (max-width: 600px) {
   .grille-secteurs:not(.grille-secteurs--detail) {
     grid-template-columns: 1fr 1fr;
